@@ -1,0 +1,5 @@
+gymnasium==1.4.0
+gymnasium-robotics==1.4.3
+minari[create,hdf5]==0.6.0
+mujoco==4.2.0
+numpy==2.5.5
