@@ -96,6 +96,29 @@ python scripts/kitchen/create_franka_dataset.py
 ```
 
 
+### FetchReach
+
+Generate demonstrations for [FetchReach-v4](https://robotics.farama.org/envs/fetch/reach/)
+using a Cartesian feedback controller. Each episode keeps the full 50 steps, including
+the time spent holding the goal. Minari stores each episode's reset seed and
+`is_success` for the initial observation and every step.
+
+Run these commands from the repository root with Python 3.12.
+
+```bash
+python -m pip install -r scripts/fetch/requirements.txt
+python scripts/fetch/create_fetch_reach_dataset.py --episodes 1000 --seed 0
+python checks/check_fetch_reach_dataset.py fetch/reach/expert-v0
+```
+
+The generator uses consecutive seeds starting at `--seed` and saves the dataset
+locally. Use `--dataset-id` to choose a different ID for another run. Pass
+`--author` and `--author-email` to include optional contact details in the
+dataset metadata. Minari evaluates random and expert policies for 100 episodes each to compute
+reference scores. These episodes are separate from the saved demonstrations.
+The check replays the stored actions and compares observations, rewards, success
+and episode boundaries.
+
 ### More datasets to come
 * `Gymnasium Mujoco`
 
